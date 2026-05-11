@@ -4,11 +4,11 @@
 </p>
 
 <p align="center">
-  <a href=""><img src="https://img.shields.io/badge/arXiv-xxxx.xxxxx-b31b1b.svg?style=flat-square" alt="arXiv"></a>
+  <a href="https://arxiv.org/pdf/2601.21003"><img src="https://img.shields.io/badge/arXiv-2601.21003-b31b1b.svg?style=flat-square" alt="arXiv"></a>
   <a href="#license"><img src="https://img.shields.io/badge/License-MIT-green.svg?style=flat-square" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/Python-3.9%2B-blue.svg?style=flat-square&logo=python&logoColor=white" alt="Python 3.9+">
   <img src="https://img.shields.io/badge/PyTorch-2.0%2B-ee4c2c.svg?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch 2.0+">
-  <img src="https://img.shields.io/badge/Conference-ICML%202026-8A2BE2.svg?style=flat-square" alt="ICML 2026">
+  <a href="https://arxiv.org/pdf/2601.21003"><img src="https://img.shields.io/badge/Accepted-ICML%202026-8A2BE2.svg?style=flat-square" alt="Accepted at ICML 2026"></a>
   <img src="https://img.shields.io/badge/Uncertainty-Quantification-orange.svg?style=flat-square" alt="UQ">
 </p>
 
@@ -21,7 +21,9 @@
 <p align="center">
   <b>Official implementation</b> of <i>"Bayesian-LoRA: Probabilistic Low-Rank Adaptation of Large Language Models"</i>
   <br/>
-  <sub>Anonymous Authors &mdash; Under review at <b>ICML 2026</b></sub>
+  <sub>Moule Lin, Shuhao Guan, Andrea Patane, David Gregg, Goetz Botterweck</sub>
+  <br/>
+  <sub>Accepted at <b>ICML 2026</b> &mdash; <a href="https://arxiv.org/pdf/2601.21003">arXiv:2601.21003</a></sub>
 </p>
 
 ---
@@ -292,12 +294,14 @@ We employ Bayesian optimization to jointly optimize the trade-off between accura
 If you find this work useful, please consider citing:
 
 ```bibtex
-@inproceedings{anonymous2026bayesianlora,
+@inproceedings{lin2026bayesianlora,
   title     = {Bayesian-LoRA: Probabilistic Low-Rank Adaptation of Large Language Models},
-  author    = {Anonymous},
-  booktitle = {Proceedings of the International Conference on Machine Learning (ICML)},
+  author    = {Lin, Moule and Guan, Shuhao and Patane, Andrea and Gregg, David and Botterweck, Goetz},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
   year      = {2026},
-  note      = {Under review}
+  eprint    = {2601.21003},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2601.21003}
 }
 ```
 
