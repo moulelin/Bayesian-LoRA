@@ -13,9 +13,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/anonymous/bayesian-lora/stargazers"><img src="https://img.shields.io/github/stars/anonymous/bayesian-lora?style=social" alt="GitHub Stars"></a>
-  <a href="https://github.com/anonymous/bayesian-lora/network/members"><img src="https://img.shields.io/github/forks/anonymous/bayesian-lora?style=social" alt="GitHub Forks"></a>
-  <a href="https://github.com/anonymous/bayesian-lora/issues"><img src="https://img.shields.io/github/issues/anonymous/bayesian-lora?style=flat-square&color=yellow" alt="Issues"></a>
+  <a href="https://github.com/moulelin/Bayesian-LoRA/stargazers"><img src="https://img.shields.io/github/stars/moulelin/Bayesian-LoRA?style=social" alt="GitHub Stars"></a>
+  <a href="https://github.com/moulelin/Bayesian-LoRA/network/members"><img src="https://img.shields.io/github/forks/moulelin/Bayesian-LoRA?style=social" alt="GitHub Forks"></a>
+  <a href="https://github.com/moulelin/Bayesian-LoRA/issues"><img src="https://img.shields.io/github/issues/moulelin/Bayesian-LoRA?style=flat-square&color=yellow" alt="Issues"></a>
 </p>
 
 <p align="center">
@@ -184,8 +184,8 @@ This avoids explicit construction of the full covariance matrix, enabling $\math
 
 ```bash
 # Clone the repository
-git clone https://github.com/anonymous/bayesian-lora.git
-cd bayesian-lora
+git clone https://github.com/moulelin/Bayesian-LoRA.git
+cd Bayesian-LoRA
 
 # Install dependencies
 pip install -r requirements.txt
