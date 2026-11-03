@@ -1,0 +1,64 @@
+{
+ "args": {
+  "method": "bayes",
+  "task": "arc_e",
+  "seed": 0,
+  "model": "meta-llama/Llama-2-7b-hf",
+  "out": "results/qv/BL_arc_e.json",
+  "max_train": 0,
+  "max_eval": 0,
+  "epochs": 0,
+  "steps": 760,
+  "checks": false,
+  "targets": "q_proj,v_proj",
+  "plain_targets": "",
+  "prior_sd": 1.0,
+  "no_width_scaling": true,
+  "max_lambda": 0.03,
+  "init_lambda": 0.01,
+  "max_inducing_sd": 0.1,
+  "rand_init": false,
+  "lr": 0.0005,
+  "bayes_lr_mult": 1.0,
+  "kl_weight": 0.2,
+  "n_mc": 10,
+  "eval_every_epochs": 2,
+  "label_smoothing": 0.0,
+  "inducing": 8,
+  "eval_every_steps": 0,
+  "full_train": true,
+  "clora_shared": false
+ },
+ "train_time_s": 642.3482286930084,
+ "n_train": 2251,
+ "val": {
+  "det": {
+   "acc": 83.85964632034302,
+   "ece": 4.3508833889603435,
+   "nll": 0.46040189266204834,
+   "conf": 86.74277663230896
+  },
+  "mc": {
+   "acc": 84.0350866317749,
+   "ece": 2.60074019701399,
+   "nll": 0.45696133375167847,
+   "conf": 83.75329971313477
+  }
+ },
+ "test": {
+  "det": {
+   "acc": 83.24915766716003,
+   "ece": 3.7332330461953362,
+   "nll": 0.494876891374588,
+   "conf": 86.46374940872192
+  },
+  "mc": {
+   "acc": 83.20707082748413,
+   "ece": 1.7064310441934973,
+   "nll": 0.4814715087413788,
+   "conf": 83.57707262039185
+  }
+ },
+ "total_time_s": 868.1450324058533,
+ "peak_gpu_gb": 22.34464168548584
+}

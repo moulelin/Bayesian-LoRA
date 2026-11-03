@@ -1,0 +1,11 @@
+# command: python run_cls.py --task arc_c --seed 0 --full_train --steps 380 --n_mc 10 --label_smoothing 0 --method bayes --no_width_scaling --prior_sd 1.0 --inducing 8 --init_lambda 0.01 --targets q_proj,v_proj --out results/qv/BL_arc_c.json
+method=bayes task=arc_c seed=0 train=1119 select=0 report=299 bs=8 steps=380 trainable=4.42M
+step 50/380 ce=1.2769 kl=1.717e+07 lr=5.00e-04 (0.85s/step)
+step 100/380 ce=1.1438 kl=1.702e+07 lr=5.00e-04 (0.83s/step)
+step 150/380 ce=1.1471 kl=1.687e+07 lr=5.00e-04 (0.82s/step)
+step 200/380 ce=0.9996 kl=1.671e+07 lr=5.00e-04 (0.81s/step)
+step 250/380 ce=0.9460 kl=1.656e+07 lr=5.00e-04 (0.81s/step)
+step 300/380 ce=0.9269 kl=1.641e+07 lr=5.00e-04 (0.80s/step)
+step 350/380 ce=0.8837 kl=1.626e+07 lr=5.00e-04 (0.80s/step)
+REPORT val (final ckpt, n=299): {"det": {"acc": 61.538463830947876, "ece": 10.74853827863553, "nll": 1.0114651918411255, "conf": 71.30892872810364}, "mc": {"acc": 60.86956262588501, "ece": 10.376194030859114, "nll": 1.002802848815918, "conf": 68.25647354125977}}
+REPORT test (final ckpt, n=1172): {"det": {"acc": 62.88396120071411, "ece": 9.056775803916178, "nll": 0.9828575849533081, "conf": 71.74240946769714}, "mc": {"acc": 63.48122954368591, "ece": 7.376830219581571, "nll": 0.963836133480072, "conf": 68.7914788722992}}

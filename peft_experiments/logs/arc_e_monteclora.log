@@ -1,0 +1,19 @@
+# command: python run_cls.py --task arc_e --seed 0 --full_train --steps 760 --n_mc 10 --label_smoothing 0 --method monteclora --targets q_proj,v_proj --out results/qv/MonteCLoRA_arc_e.json
+method=monteclora task=arc_e seed=0 train=2251 select=0 report=570 bs=8 steps=760 trainable=4.20M
+step 50/760 ce=0.7717 kl=6.938e-03 lr=5.00e-04 (0.50s/step)
+step 100/760 ce=0.5722 kl=6.586e-03 lr=5.00e-04 (0.53s/step)
+step 150/760 ce=0.5481 kl=6.323e-03 lr=5.00e-04 (0.57s/step)
+step 200/760 ce=0.5283 kl=6.026e-03 lr=5.00e-04 (0.69s/step)
+step 250/760 ce=0.3912 kl=5.751e-03 lr=5.00e-04 (0.75s/step)
+step 300/760 ce=0.3414 kl=5.534e-03 lr=5.00e-04 (0.78s/step)
+step 350/760 ce=0.2958 kl=5.325e-03 lr=5.00e-04 (0.87s/step)
+step 400/760 ce=0.3352 kl=5.114e-03 lr=5.00e-04 (0.93s/step)
+step 450/760 ce=0.2831 kl=4.909e-03 lr=5.00e-04 (1.02s/step)
+step 500/760 ce=0.3395 kl=4.703e-03 lr=5.00e-04 (1.08s/step)
+step 550/760 ce=0.2787 kl=4.532e-03 lr=5.00e-04 (1.02s/step)
+step 600/760 ce=0.1697 kl=4.375e-03 lr=5.00e-04 (0.97s/step)
+step 650/760 ce=0.1218 kl=4.235e-03 lr=5.00e-04 (0.93s/step)
+step 700/760 ce=0.1294 kl=4.073e-03 lr=5.00e-04 (0.89s/step)
+step 750/760 ce=0.0931 kl=3.944e-03 lr=5.00e-04 (0.86s/step)
+REPORT val (final ckpt, n=570): {"det": {"acc": 83.68421196937561, "ece": 10.124583461559949, "nll": 0.617760419845581, "conf": 93.80878806114197}, "mc": {"acc": 83.68421196937561, "ece": 10.161630291992966, "nll": 0.6197672486305237, "conf": 93.84584426879883}}
+REPORT test (final ckpt, n=2376): {"det": {"acc": 84.04881954193115, "ece": 10.101511425534152, "nll": 0.6166589260101318, "conf": 93.9121663570404}, "mc": {"acc": 83.96464586257935, "ece": 9.994550344254312, "nll": 0.6166720390319824, "conf": 93.89163255691528}}

@@ -1,0 +1,11 @@
+# command: python run_cls.py --task arc_c --seed 0 --full_train --steps 380 --n_mc 10 --label_smoothing 0 --method monteclora --targets q_proj,v_proj --out results/qv/MonteCLoRA_arc_c.json
+method=monteclora task=arc_c seed=0 train=1119 select=0 report=299 bs=8 steps=380 trainable=4.20M
+step 50/380 ce=1.0524 kl=6.937e-03 lr=5.00e-04 (0.34s/step)
+step 100/380 ce=0.9717 kl=6.586e-03 lr=5.00e-04 (0.31s/step)
+step 150/380 ce=0.8797 kl=6.322e-03 lr=5.00e-04 (0.30s/step)
+step 200/380 ce=0.5948 kl=6.062e-03 lr=5.00e-04 (0.35s/step)
+step 250/380 ce=0.5887 kl=5.781e-03 lr=5.00e-04 (0.37s/step)
+step 300/380 ce=0.4659 kl=5.541e-03 lr=5.00e-04 (0.42s/step)
+step 350/380 ce=0.3887 kl=5.327e-03 lr=5.00e-04 (0.49s/step)
+REPORT val (final ckpt, n=299): {"det": {"acc": 66.22073650360107, "ece": 19.756019151926203, "nll": 1.1500837802886963, "conf": 85.87742447853088}, "mc": {"acc": 66.22073650360107, "ece": 19.64089220738483, "nll": 1.1540125608444214, "conf": 85.86163520812988}}
+REPORT test (final ckpt, n=1172): {"det": {"acc": 64.33447003364563, "ece": 22.100130132858467, "nll": 1.246828317642212, "conf": 86.07922196388245}, "mc": {"acc": 64.24914598464966, "ece": 21.870243430225976, "nll": 1.2465007305145264, "conf": 86.04860305786133}}
