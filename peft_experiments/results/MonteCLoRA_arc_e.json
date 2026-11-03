@@ -1,0 +1,64 @@
+{
+ "args": {
+  "method": "monteclora",
+  "task": "arc_e",
+  "seed": 0,
+  "model": "meta-llama/Llama-2-7b-hf",
+  "out": "results/qv/MonteCLoRA_arc_e.json",
+  "max_train": 0,
+  "max_eval": 0,
+  "epochs": 0,
+  "steps": 760,
+  "checks": false,
+  "targets": "q_proj,v_proj",
+  "plain_targets": "",
+  "prior_sd": 0.1,
+  "no_width_scaling": false,
+  "max_lambda": 0.03,
+  "init_lambda": 0.001,
+  "max_inducing_sd": 0.1,
+  "rand_init": false,
+  "lr": 0.0005,
+  "bayes_lr_mult": 1.0,
+  "kl_weight": 0.2,
+  "n_mc": 10,
+  "eval_every_epochs": 2,
+  "label_smoothing": 0.0,
+  "inducing": 9,
+  "eval_every_steps": 0,
+  "full_train": true,
+  "clora_shared": false
+ },
+ "train_time_s": 654.0735139846802,
+ "n_train": 2251,
+ "val": {
+  "det": {
+   "acc": 83.68421196937561,
+   "ece": 10.124583461559949,
+   "nll": 0.617760419845581,
+   "conf": 93.80878806114197
+  },
+  "mc": {
+   "acc": 83.68421196937561,
+   "ece": 10.161630291992966,
+   "nll": 0.6197672486305237,
+   "conf": 93.84584426879883
+  }
+ },
+ "test": {
+  "det": {
+   "acc": 84.04881954193115,
+   "ece": 10.101511425534152,
+   "nll": 0.6166589260101318,
+   "conf": 93.9121663570404
+  },
+  "mc": {
+   "acc": 83.96464586257935,
+   "ece": 9.994550344254312,
+   "nll": 0.6166720390319824,
+   "conf": 93.89163255691528
+  }
+ },
+ "total_time_s": 1028.8287813663483,
+ "peak_gpu_gb": 27.21427059173584
+}

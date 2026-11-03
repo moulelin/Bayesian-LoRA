@@ -1,0 +1,19 @@
+# command: python run_cls.py --task arc_e --seed 0 --full_train --steps 760 --n_mc 10 --label_smoothing 0 --method bayes --no_width_scaling --prior_sd 1.0 --inducing 8 --init_lambda 0.01 --targets q_proj,v_proj --out results/qv/BL_arc_e.json
+method=bayes task=arc_e seed=0 train=2251 select=0 report=570 bs=8 steps=760 trainable=4.42M
+step 50/760 ce=1.0963 kl=1.717e+07 lr=5.00e-04 (0.90s/step)
+step 100/760 ce=0.7351 kl=1.702e+07 lr=5.00e-04 (0.88s/step)
+step 150/760 ce=0.6598 kl=1.687e+07 lr=5.00e-04 (0.86s/step)
+step 200/760 ce=0.6039 kl=1.671e+07 lr=5.00e-04 (0.86s/step)
+step 250/760 ce=0.5628 kl=1.656e+07 lr=5.00e-04 (0.86s/step)
+step 300/760 ce=0.5192 kl=1.641e+07 lr=5.00e-04 (0.85s/step)
+step 350/760 ce=0.4419 kl=1.626e+07 lr=5.00e-04 (0.85s/step)
+step 400/760 ce=0.4848 kl=1.611e+07 lr=5.00e-04 (0.85s/step)
+step 450/760 ce=0.4752 kl=1.596e+07 lr=5.00e-04 (0.84s/step)
+step 500/760 ce=0.5103 kl=1.581e+07 lr=5.00e-04 (0.84s/step)
+step 550/760 ce=0.4807 kl=1.566e+07 lr=5.00e-04 (0.84s/step)
+step 600/760 ce=0.4235 kl=1.551e+07 lr=5.00e-04 (0.84s/step)
+step 650/760 ce=0.3593 kl=1.536e+07 lr=5.00e-04 (0.84s/step)
+step 700/760 ce=0.3370 kl=1.522e+07 lr=5.00e-04 (0.85s/step)
+step 750/760 ce=0.4105 kl=1.507e+07 lr=5.00e-04 (0.85s/step)
+REPORT val (final ckpt, n=570): {"det": {"acc": 83.85964632034302, "ece": 4.3508833889603435, "nll": 0.46040189266204834, "conf": 86.74277663230896}, "mc": {"acc": 84.0350866317749, "ece": 2.60074019701399, "nll": 0.45696133375167847, "conf": 83.75329971313477}}
+REPORT test (final ckpt, n=2376): {"det": {"acc": 83.24915766716003, "ece": 3.7332330461953362, "nll": 0.494876891374588, "conf": 86.46374940872192}, "mc": {"acc": 83.20707082748413, "ece": 1.7064310441934973, "nll": 0.4814715087413788, "conf": 83.57707262039185}}
