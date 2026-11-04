@@ -1,0 +1,24 @@
+# command: python run_cls.py --task arc_c --seed 0 --n_mc 10 --label_smoothing 0 --steps 380 --eval_every_steps 38 --method monteclora --targets q_proj,v_proj --out results/early_stopping/MonteCLoRA_arc_c.json
+method=monteclora task=arc_c seed=0 train=1008 select=111 report=299 bs=8 steps=380 trainable=4.20M
+[W1104 14:41:08.038501136 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 37748736 bytes (free: 27131904, total: 150110142464).
+  [eval step 38] select(MC): acc=54.95 conf=57.57 ece=5.60 nll=1.0586
+step 50/380 ce=1.1318 kl=6.935e-03 lr=5.00e-04 (2.65s/step)
+  [eval step 76] select(MC): acc=63.96 conf=71.33 ece=11.22 nll=0.8152
+step 100/380 ce=0.9731 kl=6.577e-03 lr=5.00e-04 (3.35s/step)
+  [eval step 114] select(MC): acc=73.87 conf=68.88 ece=12.26 nll=0.7399
+step 150/380 ce=0.7500 kl=6.290e-03 lr=5.00e-04 (3.45s/step)
+  [eval step 152] select(MC): acc=73.87 conf=84.79 ece=12.54 nll=0.7780
+  [eval step 190] select(MC): acc=73.87 conf=79.61 ece=10.42 nll=0.7906
+step 200/380 ce=0.5806 kl=6.039e-03 lr=5.00e-04 (4.05s/step)
+  [eval step 228] select(MC): acc=72.97 conf=72.08 ece=9.33 nll=0.6968
+step 250/380 ce=0.5958 kl=5.783e-03 lr=5.00e-04 (3.91s/step)
+  [eval step 266] select(MC): acc=70.27 conf=90.34 ece=20.54 nll=1.1020
+step 300/380 ce=0.3052 kl=5.549e-03 lr=5.00e-04 (3.68s/step)
+  [eval step 304] select(MC): acc=69.37 conf=85.01 ece=15.64 nll=1.0774
+  [eval step 342] select(MC): acc=70.27 conf=86.57 ece=16.30 nll=1.0419
+step 350/380 ce=0.3082 kl=5.331e-03 lr=5.00e-04 (3.36s/step)
+  [eval step 380] select(MC): acc=69.37 conf=84.85 ece=19.34 nll=1.1260
+REPORT test best-ckpt: {"det": {"acc": 65.8703088760376, "ece": 4.917315118580149, "nll": 0.8935078382492065, "conf": 70.48441767692566}, "mc": {"acc": 65.10238647460938, "ece": 5.610779720529862, "nll": 0.893802285194397, "conf": 70.46029567718506}}
+REPORT best-ckpt: {"det": {"acc": 67.55852699279785, "ece": 6.6488420223658915, "nll": 0.8606249690055847, "conf": 69.5081889629364}, "mc": {"acc": 67.22407937049866, "ece": 5.111070622144539, "nll": 0.8590132594108582, "conf": 69.54233646392822}}
+REPORT final-ckpt: {"det": {"acc": 63.54514956474304, "ece": 18.401551488081473, "nll": 1.1000524759292603, "conf": 81.94670677185059}, "mc": {"acc": 63.54514956474304, "ece": 18.34722321007323, "nll": 1.0989863872528076, "conf": 81.89237117767334}}
+peak GPU memory 26.4 GB, total time 25.1 min
