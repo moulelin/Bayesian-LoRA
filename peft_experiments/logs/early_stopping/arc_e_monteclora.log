@@ -1,0 +1,31 @@
+# command: python run_cls.py --task arc_e --seed 0 --n_mc 10 --label_smoothing 0 --steps 760 --eval_every_steps 76 --method monteclora --targets q_proj,v_proj --out results/early_stopping/MonteCLoRA_arc_e.json
+method=monteclora task=arc_e seed=0 train=2026 select=225 report=570 bs=8 steps=760 trainable=4.20M
+step 50/760 ce=0.7259 kl=6.938e-03 lr=5.00e-04 (0.74s/step)
+  [eval step 76] select(MC): acc=82.22 conf=79.85 ece=5.88 nll=0.4938
+step 100/760 ce=0.6017 kl=6.588e-03 lr=5.00e-04 (2.12s/step)
+step 150/760 ce=0.6241 kl=6.323e-03 lr=5.00e-04 (2.13s/step)
+  [eval step 152] select(MC): acc=71.56 conf=67.46 ece=7.43 nll=0.7312
+step 200/760 ce=0.5214 kl=6.072e-03 lr=5.00e-04 (2.80s/step)
+  [eval step 228] select(MC): acc=88.44 conf=85.98 ece=5.63 nll=0.3384
+step 250/760 ce=0.4310 kl=5.761e-03 lr=5.00e-04 (3.57s/step)
+step 300/760 ce=0.3159 kl=5.570e-03 lr=5.00e-04 (3.26s/step)
+  [eval step 304] select(MC): acc=84.00 conf=81.39 ece=5.34 nll=0.4802
+step 350/760 ce=0.3202 kl=5.345e-03 lr=5.00e-04 (3.38s/step)
+  [eval step 380] select(MC): acc=89.78 conf=90.14 ece=6.53 nll=0.3612
+step 400/760 ce=0.2890 kl=5.086e-03 lr=5.00e-04 (3.26s/step)
+step 450/760 ce=0.3437 kl=4.919e-03 lr=5.00e-04 (2.96s/step)
+  [eval step 456] select(MC): acc=89.33 conf=89.14 ece=4.85 nll=0.3760
+step 500/760 ce=0.2478 kl=4.711e-03 lr=5.00e-04 (2.80s/step)
+  [eval step 532] select(MC): acc=86.22 conf=92.46 ece=9.51 nll=0.4979
+step 550/760 ce=0.1447 kl=4.569e-03 lr=5.00e-04 (2.68s/step)
+step 600/760 ce=0.1974 kl=4.407e-03 lr=5.00e-04 (2.52s/step)
+  [eval step 608] select(MC): acc=81.33 conf=77.18 ece=9.29 nll=0.5206
+step 650/760 ce=0.2299 kl=4.245e-03 lr=5.00e-04 (2.44s/step)
+  [eval step 684] select(MC): acc=89.33 conf=92.79 ece=5.30 nll=0.3485
+step 700/760 ce=0.2000 kl=4.097e-03 lr=5.00e-04 (2.31s/step)
+step 750/760 ce=0.2321 kl=3.951e-03 lr=5.00e-04 (2.17s/step)
+  [eval step 760] select(MC): acc=86.67 conf=89.52 ece=6.86 nll=0.4356
+REPORT test best-ckpt: {"det": {"acc": 84.59596037864685, "ece": 1.6284077477377312, "nll": 0.4511939585208893, "conf": 84.84075665473938}, "mc": {"acc": 84.76430773735046, "ece": 1.6233947944702258, "nll": 0.45057329535484314, "conf": 84.83429551124573}}
+REPORT best-ckpt: {"det": {"acc": 86.49122714996338, "ece": 1.7189394845434118, "nll": 0.4091358482837677, "conf": 85.14044284820557}, "mc": {"acc": 86.66666746139526, "ece": 1.9727482686022535, "nll": 0.4106508791446686, "conf": 85.11233329772949}}
+REPORT final-ckpt: {"det": {"acc": 85.78947186470032, "ece": 5.929062841174101, "nll": 0.4982345402240753, "conf": 89.94522094726562}, "mc": {"acc": 85.78947186470032, "ece": 6.153331098477547, "nll": 0.49948200583457947, "conf": 89.9942696094513}}
+peak GPU memory 27.2 GB, total time 31.5 min

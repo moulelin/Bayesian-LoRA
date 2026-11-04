@@ -1,0 +1,41 @@
+# command: python run_cls.py --task arc_e --seed 0 --n_mc 10 --label_smoothing 0 --steps 760 --eval_every_steps 76 --method bayes --no_width_scaling --prior_sd 1.0 --inducing 8 --init_lambda 0.01 --targets q_proj,v_proj --out results/early_stopping/BL_arc_e.json
+method=bayes task=arc_e seed=0 train=2026 select=225 report=570 bs=8 steps=760 trainable=4.42M
+step 50/760 ce=1.0977 kl=1.717e+07 lr=5.00e-04 (0.83s/step)
+  [noise step 76] lambda mean=1.06e-02 max=1.06e-02 inducing_sd mean=1.07e-03
+  [eval step 76] select(MC): acc=76.00 conf=72.00 ece=6.45 nll=0.6459
+step 100/760 ce=0.7432 kl=1.702e+07 lr=5.00e-04 (1.02s/step)
+step 150/760 ce=0.6578 kl=1.687e+07 lr=5.00e-04 (0.95s/step)
+  [noise step 152] lambda mean=1.12e-02 max=1.12e-02 inducing_sd mean=1.14e-03
+  [eval step 152] select(MC): acc=81.33 conf=77.90 ece=5.24 nll=0.5422
+step 200/760 ce=0.6072 kl=1.671e+07 lr=5.00e-04 (1.07s/step)
+  [noise step 228] lambda mean=1.19e-02 max=1.19e-02 inducing_sd mean=1.21e-03
+  [eval step 228] select(MC): acc=80.89 conf=80.34 ece=7.20 nll=0.4910
+step 250/760 ce=0.5855 kl=1.656e+07 lr=5.00e-04 (1.15s/step)
+step 300/760 ce=0.5856 kl=1.641e+07 lr=5.00e-04 (1.10s/step)
+  [noise step 304] lambda mean=1.25e-02 max=1.25e-02 inducing_sd mean=1.29e-03
+  [eval step 304] select(MC): acc=83.11 conf=76.80 ece=6.77 nll=0.5054
+step 350/760 ce=0.5248 kl=1.626e+07 lr=5.00e-04 (1.15s/step)
+  [noise step 380] lambda mean=1.32e-02 max=1.32e-02 inducing_sd mean=1.37e-03
+  [eval step 380] select(MC): acc=84.00 conf=80.70 ece=6.28 nll=0.4577
+step 400/760 ce=0.4580 kl=1.611e+07 lr=5.00e-04 (1.21s/step)
+step 450/760 ce=0.5065 kl=1.596e+07 lr=5.00e-04 (1.16s/step)
+  [noise step 456] lambda mean=1.40e-02 max=1.40e-02 inducing_sd mean=1.46e-03
+  [eval step 456] select(MC): acc=84.44 conf=80.43 ece=5.03 nll=0.4441
+step 500/760 ce=0.4474 kl=1.581e+07 lr=5.00e-04 (1.19s/step)
+  [noise step 532] lambda mean=1.47e-02 max=1.47e-02 inducing_sd mean=1.55e-03
+  [eval step 532] select(MC): acc=86.22 conf=85.04 ece=7.80 nll=0.4425
+step 550/760 ce=0.4069 kl=1.566e+07 lr=5.00e-04 (1.22s/step)
+step 600/760 ce=0.3095 kl=1.551e+07 lr=5.00e-04 (1.19s/step)
+  [noise step 608] lambda mean=1.55e-02 max=1.55e-02 inducing_sd mean=1.65e-03
+  [eval step 608] select(MC): acc=87.11 conf=83.97 ece=6.32 nll=0.4068
+step 650/760 ce=0.4214 kl=1.536e+07 lr=5.00e-04 (1.23s/step)
+  [noise step 684] lambda mean=1.64e-02 max=1.64e-02 inducing_sd mean=1.76e-03
+  [eval step 684] select(MC): acc=88.44 conf=83.97 ece=4.99 nll=0.3686
+step 700/760 ce=0.4061 kl=1.522e+07 lr=5.00e-04 (1.25s/step)
+step 750/760 ce=0.4419 kl=1.507e+07 lr=5.00e-04 (1.22s/step)
+  [noise step 760] lambda mean=1.73e-02 max=1.73e-02 inducing_sd mean=1.87e-03
+  [eval step 760] select(MC): acc=87.11 conf=83.31 ece=5.83 nll=0.3885
+REPORT test best-ckpt: {"det": {"acc": 83.29124450683594, "ece": 3.4583258059018185, "nll": 0.4969789683818817, "conf": 85.83120107650757}, "mc": {"acc": 82.57575631141663, "ece": 1.1724206145181575, "nll": 0.4865209460258484, "conf": 82.93126225471497}}
+REPORT best-ckpt: {"det": {"acc": 83.50877165794373, "ece": 3.345862647710119, "nll": 0.4686417877674103, "conf": 85.75750589370728}, "mc": {"acc": 83.15789699554443, "ece": 3.4956255090252633, "nll": 0.46290314197540283, "conf": 82.60164856910706}}
+REPORT final-ckpt: {"det": {"acc": 82.80701637268066, "ece": 4.68593998430284, "nll": 0.4976453185081482, "conf": 86.62644028663635}, "mc": {"acc": 82.80701637268066, "ece": 2.9913246444595143, "nll": 0.4864366948604584, "conf": 82.92592167854309}}
+peak GPU memory 22.4 GB, total time 22.2 min

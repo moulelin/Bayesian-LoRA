@@ -14,7 +14,7 @@ Recipes:
   lora   : paper Table 9 (AdamW 5e-4, wd 0.1, eps 1e-5, MultiStepLR [4,6] x0.1, 10 epochs, bs 16/8,
            label smoothing 0.1), r=8, alpha=8, dropout 0.05, targets q_proj,k_proj,lm_head
   bayes  : same as lora + BayesianLoraConfig(9x9 inducing, defaults) + KL * 0.2/steps_per_epoch,
-           MC prediction with N=4 samples (model.bayesian_lora_sampling())
+           MC prediction with N=4 samples (peft.helpers.enable_probabilistic_sampling)
   clora  : official C-LoRA recipe (github.com/ahra99/c_lora, scripts/ctx/ctx_all.sh): AdamW 1e-4, linear
            schedule with 6% warmup, bs 4, 1500 steps (2000 on WG-M), r=8, alpha=16, dropout 0, targets
            q_proj,v_proj,lm_head, per-dataset NLL scale, extra SGD optimizer on the contextual nets, MC with M=10
@@ -34,6 +34,7 @@ from datasets import load_dataset
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from peft import BayesianLoraConfig, LoraConfig, MontecloraConfig, PeftModel, get_peft_model
+from peft.helpers import enable_probabilistic_sampling
 
 import clora as clora_lib
 
@@ -224,7 +225,7 @@ def evaluate(model, tok, examples, target_ids, n_mc, method, bs=32):
             p = class_logits(model, tok, prompts, target_ids).softmax(-1)
         else:
             if method == "bayes":
-                ctx = model.base_model.bayesian_lora_sampling()
+                ctx = enable_probabilistic_sampling(model)
             elif method == "monteclora":
                 ctx = monteclora_sampling(model)
             else:
@@ -264,7 +265,7 @@ def main():
     if args.max_train:
         train = train[: args.max_train]
     if args.max_eval:
-        select, report = select[: args.max_eval], report[: args.max_eval]
+        select, report, test = select[: args.max_eval], report[: args.max_eval], test[: args.max_eval]
 
     m = args.method
     if m in ("lora", "bayes", "monteclora"):
@@ -459,6 +460,11 @@ def main():
     results["best"] = {"det": evaluate(model, tok, report, target_ids, 0, m)}
     if m != "lora":
         results["best"]["mc"] = evaluate(model, tok, report, target_ids, n_mc_eval, m)
+    if test:  # official test split, early-stopped (best hold-out NLL) checkpoint
+        results["test_best"] = {"det": evaluate(model, tok, test, target_ids, 0, m)}
+        if m != "lora":
+            results["test_best"]["mc"] = evaluate(model, tok, test, target_ids, n_mc_eval, m)
+        print("REPORT test best-ckpt:", json.dumps(results["test_best"]), flush=True)
     print("REPORT best-ckpt:", json.dumps(results["best"]), flush=True)
     print("REPORT final-ckpt:", json.dumps(results["final"]), flush=True)
 
@@ -484,7 +490,7 @@ def integration_checks(model, tok, report, target_ids, args):
     ref = class_logits(model, tok, probe, target_ids)
     res = {}
     res["eval_deterministic"] = bool(torch.equal(class_logits(model, tok, probe, target_ids), ref))
-    with model.base_model.bayesian_lora_sampling():
+    with enable_probabilistic_sampling(model):
         s1 = class_logits(model, tok, probe, target_ids)
         s2 = class_logits(model, tok, probe, target_ids)
     res["samples_differ"] = bool(not torch.equal(s1, s2))
