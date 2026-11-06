@@ -28,6 +28,9 @@
 
 ---
 
+> [!NOTE]
+> **🤗 PEFT integration in progress:** Bayesian-LoRA is being integrated into [Hugging Face PEFT](https://github.com/huggingface/peft) as a LoRA variant ([PR #4131](https://github.com/huggingface/peft/pull/4131), approved in [#3994](https://github.com/huggingface/peft/issues/3994)). Usage: `LoraConfig(bayesian_lora_config=BayesianLoraConfig())`. Benchmark: [`peft_experiments/`](peft_experiments).
+
 <details>
 <summary><b>Table of Contents</b></summary>
 
